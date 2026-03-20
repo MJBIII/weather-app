@@ -98,7 +98,7 @@ Terminal 2 — Frontend:
 cd frontend
 npm start
 ```
-Frontend runs on → http://localhost:3000
+Frontend runs on → http://localhost:3001
 
 ---
 
