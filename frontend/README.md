@@ -1,3 +1,4 @@
+-
 # 🌤️ SkyCast — Full Stack Weather App
 
 **Built by Melvin Bryant** | PM Accelerator Full Stack Engineering Assessment
