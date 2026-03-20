@@ -1,70 +1,162 @@
-# Getting Started with Create React App
+# 🌤️ SkyCast — Full Stack Weather App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+**Built by Melvin Bryant** | PM Accelerator Full Stack Engineering Assessment
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## About PM Accelerator
 
-### `npm start`
+Product Manager Accelerator is the world's leading PM career launch program. We help aspiring and early-career product managers break into top tech companies through mentorship, real-world projects, and a proven curriculum. Our community spans 30+ countries with alumni at companies like Google, Meta, Amazon, and Microsoft.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+🔗 [PM Accelerator on LinkedIn](https://www.linkedin.com/company/product-manager-accelerator)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## What This App Does
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+SkyCast is a full-stack weather application that covers both Assessment 1 (Frontend) and Assessment 2 (Backend).
 
-### `npm run build`
+### Frontend Features (Assessment 1)
+- Search weather by city name, ZIP code, GPS coordinates, or landmark
+- Auto-detect current location via browser geolocation
+- Current conditions: temperature, humidity, wind, pressure, visibility, sunrise/sunset
+- 5-day forecast with daily highs/lows, icons, and conditions
+- Air Quality Index (AQI) display
+- Smart travel tips based on actual conditions
+- Fully responsive — mobile, tablet, and desktop
+- Dynamic background gradient that changes based on weather conditions
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Backend Features (Assessment 2)
+- Full CRUD on weather_searches table (SQLite)
+  - CREATE — save location + date range + fetched weather data
+  - READ — list all records with filtering by location/date
+  - UPDATE — edit location or date range with re-validation
+  - DELETE — single or bulk delete
+- Location validation via Nominatim geocoding (fuzzy match support)
+- Date range validation
+- Map integration — OpenStreetMap embed (Google Maps ready with API key)
+- YouTube integration — travel videos for searched location
+- Data Export in 5 formats: JSON, CSV, XML, PDF, Markdown
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Tech Stack
 
-### `npm run eject`
+| Layer | Technology |
+|-------|-----------|
+| Frontend | React 18, CSS3 (custom, no UI framework) |
+| Backend | Node.js, Express |
+| Database | SQLite via better-sqlite3 |
+| Weather API | OpenWeatherMap (current + forecast + air quality) |
+| Geocoding | Nominatim (OpenStreetMap) — free, no key needed |
+| Maps | OpenStreetMap embed (Google Maps optional) |
+| PDF Export | PDFKit |
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+---
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Getting Started
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Prerequisites
+- Node.js v20 installed (use nvm)
+- A free OpenWeatherMap API key → [Sign up here](https://openweathermap.org/api)
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### 1. Clone the Repository
+```bash
+git clone https://github.com/MJBIII/weather-app.git
+cd weather-app
+```
 
-## Learn More
+### 2. Configure the Backend
+```bash
+cd backend
+cp .env.example .env
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Open .env and add your key:
+```
+OWM_API_KEY=your_openweathermap_api_key_here
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### 3. Install Dependencies
+```bash
+npm install --prefix backend
+npm install --prefix frontend
+```
 
-### Code Splitting
+### 4. Run the App
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Terminal 1 — Backend:
+```bash
+cd backend
+npm run dev
+```
+Backend runs on → http://localhost:5000
 
-### Analyzing the Bundle Size
+Terminal 2 — Frontend:
+```bash
+cd frontend
+npm start
+```
+Frontend runs on → http://localhost:3000
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+---
 
-### Making a Progressive Web App
+## API Endpoints
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### Weather
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | /api/weather/current?location=Atlanta | Current weather |
+| GET | /api/weather/forecast?location=Atlanta | 5-day forecast |
 
-### Advanced Configuration
+### CRUD
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | /api/searches | Create a search record |
+| GET | /api/searches | Read all records |
+| PUT | /api/searches/:id | Update a record |
+| DELETE | /api/searches/:id | Delete a record |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### Export
+| Method | Endpoint | Output |
+|--------|----------|--------|
+| GET | /api/export/json | JSON file |
+| GET | /api/export/csv | CSV file |
+| GET | /api/export/xml | XML file |
+| GET | /api/export/pdf | PDF file |
+| GET | /api/export/markdown | Markdown file |
 
-### Deployment
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## Project Structure
+```
+weather-app/
+├── backend/
+│   ├── db/
+│   │   └── database.js        # SQLite setup
+│   ├── routes/
+│   │   ├── weather.js         # Current weather + forecast
+│   │   ├── searches.js        # CRUD operations
+│   │   ├── export.js          # Data export
+│   │   └── extras.js          # Maps, YouTube, Air Quality
+│   ├── server.js              # Express entry point
+│   └── .env.example           # Environment variable template
+└── frontend/
+    └── src/
+        ├── components/
+        │   ├── SearchBar.js
+        │   ├── CurrentWeather.js
+        │   ├── FiveDayForecast.js
+        │   ├── HistoryPanel.js
+        │   ├── MapEmbed.js
+        │   └── WeatherIcon.js
+        ├── hooks/
+        │   └── useWeather.js
+        ├── utils/
+        │   └── api.js
+        └── App.js
+```
 
-### `npm run build` fails to minify
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+*SkyCast — Built with ☁️ by Melvin Bryant for the PM Accelerator Full Stack Engineering Assessment*
